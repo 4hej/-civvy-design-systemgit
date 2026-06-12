@@ -1,0 +1,26 @@
+<!-- @dsCard group="Colors" viewport="700x170" name="Impact categories" subtitle="Hues that tag content by civic theme" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-card); }
+  .row { display: flex; gap: 12px; }
+  .pill { flex: 1; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .dot { width: 100%; height: 56px; border-radius: 10px; }
+  .tag { display: inline-flex; align-items: center; gap: 7px; font: var(--type-label); color: var(--text-body); }
+  .tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+  .meta { font: var(--type-mono); font-size: 10px; color: var(--text-subtle); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="pill" style="--c:var(--cat-environment)"><div class="dot" style="background:var(--cat-environment)"></div><span class="tag">Environment</span><span class="meta">#3E8E5A</span></div>
+    <div class="pill" style="--c:var(--cat-economy)"><div class="dot" style="background:var(--cat-economy)"></div><span class="tag">Economy</span><span class="meta">#C0871B</span></div>
+    <div class="pill" style="--c:var(--cat-justice)"><div class="dot" style="background:var(--cat-justice)"></div><span class="tag">Justice</span><span class="meta">#6D8792</span></div>
+    <div class="pill" style="--c:var(--cat-community)"><div class="dot" style="background:var(--cat-community)"></div><span class="tag">Community</span><span class="meta">#A53A32</span></div>
+    <div class="pill" style="--c:var(--cat-democracy)"><div class="dot" style="background:var(--cat-democracy)"></div><span class="tag">Democracy</span><span class="meta">#435A64</span></div>
+  </div>
+</body>
+</html>

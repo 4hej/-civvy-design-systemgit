@@ -1,0 +1,49 @@
+/* ============================================================
+   Civvy — Spacing, radii, sizing
+   4px base grid. Friendly-rounded, not pill-everything.
+   ============================================================ */
+
+:root {
+  /* Spacing scale (4px base) */
+  --space-0:  0;
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+
+  /* Radii — cards soft, buttons rounded, pills for social affordances */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-xl:   22px;
+  --radius-2xl:  28px;
+  --radius-pill: 999px;
+  --radius-circle: 50%;
+
+  /* Container widths */
+  --width-feed:   470px;  /* core feed column, Instagram-like */
+  --width-prose:  640px;
+  --width-app:    1200px;
+  --width-wide:   1440px;
+
+  /* Control sizing */
+  --control-sm: 32px;
+  --control-md: 40px;
+  --control-lg: 48px;
+
+  /* Layout constants */
+  --tabbar-h:   58px;  /* mobile bottom nav */
+  --topbar-h:   54px;
+  --sidebar-w:  244px;
+}

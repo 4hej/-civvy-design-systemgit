@@ -1,0 +1,24 @@
+<!-- @dsCard group="Type" viewport="700x280" name="Type scale" subtitle="2xs → 5xl, with role mapping" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 22px 30px; background: var(--surface-card); }
+  .r { display: flex; align-items: baseline; gap: 16px; padding: 4px 0; border-bottom: 1px solid var(--border-subtle); }
+  .r:last-child { border-bottom: none; }
+  .sample { color: var(--text-strong); font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tok { font: var(--type-mono); font-size: 11px; color: var(--text-subtle); width: 90px; text-align: right; }
+</style>
+</head>
+<body>
+  <div id="s"></div>
+  <script>
+    const rows = [['5xl','62px'],['4xl','49px'],['3xl','39px'],['2xl','31px'],['xl','25px'],['lg','21px'],['base','16px'],['sm','14px']];
+    document.getElementById('s').innerHTML = rows.map(([k,px])=>
+      `<div class="r"><div class="sample" style="font-size:${px}">Civvy</div><div class="tok">--text-${k}<br>${px}</div></div>`
+    ).join('');
+  </script>
+</body>
+</html>

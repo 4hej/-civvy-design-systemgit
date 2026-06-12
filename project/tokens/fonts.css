@@ -1,0 +1,9 @@
+/* ============================================================
+   Civvy — Webfonts
+   Hosted via Google Fonts. These are the chosen brand faces, not
+   files provided by the user — see readme.md "Fonts" note. If you
+   need self-hosted/offline binaries, drop woff2 files in
+   assets/fonts/ and replace this @import with local @font-face rules.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Hanken+Grotesk:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');

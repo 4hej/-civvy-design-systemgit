@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Civvy Symbol</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--surface-page);
+    color: var(--text-strong);
+    font-family: 'Hanken Grotesk', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 96px 40px 120px; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brand);
+  }
+  h1 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-size: 60px;
+    line-height: 1.02;
+    margin: 18px 0 0;
+    max-width: 16ch;
+  }
+  .lede {
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--text-muted);
+    margin: 20px 0 0;
+    max-width: 46ch;
+    text-wrap: pretty;
+  }
+
+  /* ---- section scaffold ---- */
+  section { margin-top: 104px; }
+  .sec-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+  .sec-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px; font-weight: 600; color: var(--text-subtle);
+    letter-spacing: 0.1em;
+  }
+  .sec-title {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; letter-spacing: -0.02em; font-size: 26px; margin: 0;
+  }
+  .sec-desc { color: var(--text-muted); font-size: 16px; line-height: 1.55; max-width: 56ch; margin: 6px 0 0; }
+
+  /* ---- hero ---- */
+  .hero {
+    display: flex; align-items: center; gap: 72px;
+    margin-top: 64px;
+    padding: 64px;
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2xl);
+  }
+  .hero .copy { flex: 1; }
+  .hero .copy h2 {
+    font-family: 'Bricolage Grotesque', sans-serif;
+    font-weight: 700; letter-spacing: -0.02em; font-size: 30px; margin: 0 0 14px;
+  }
+  .hero .copy p { color: var(--text-muted); font-size: 17px; line-height: 1.6; margin: 0; max-width: 38ch; }
+  .spec-list { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 12px; }
+  .spec-list li { display: flex; gap: 12px; align-items: baseline; font-size: 14px; color: var(--text-body); }
+  .spec-list .k {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.06em;
+    color: var(--text-subtle); text-transform: uppercase; width: 86px; flex: none;
+  }
+
+  /* ---- icon containers ---- */
+  .icon { display: block; }
+  .icon svg { display: block; overflow: visible; }
+
+  .icon-row { display: flex; flex-wrap: wrap; gap: 32px; }
+  .tile {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xl);
+    padding: 40px 40px 28px;
+    display: flex; flex-direction: column; align-items: center; gap: 22px;
+    flex: 1; min-width: 240px;
+  }
+  .tile .cap { text-align: center; }
+  .tile .cap .t { font-weight: 700; font-size: 15px; }
+  .tile .cap .s {
+    font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-subtle);
+    margin-top: 4px; letter-spacing: 0.04em;
+  }
+  .tile.dark { background: var(--neutral-900); border-color: rgba(255,255,255,0.08); }
+  .tile.dark .cap .t { color: var(--neutral-50); }
+  .tile.dark .cap .s { color: var(--neutral-400); }
+
+  /* ---- bare mark row ---- */
+  .mark-row { display: flex; flex-wrap: wrap; gap: 24px; }
+  .mark-cell {
+    flex: 1; min-width: 220px; border-radius: var(--radius-xl);
+    display: flex; align-items: center; justify-content: center;
+    padding: 56px 24px; border: 1px solid var(--border-subtle);
+  }
+  .mark-cell.paper { background: var(--surface-card); }
+  .mark-cell.ink { background: var(--neutral-900); border-color: rgba(255,255,255,0.08); }
+  .mark-cell.wash { background: var(--grad-civic-soft); border-color: transparent; }
+
+  /* ---- construction ---- */
+  .build {
+    display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 18px;
+    background: var(--surface-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2xl); padding: 48px 44px;
+  }
+  .build .stage { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+  .build .glyph-label {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 13px;
+    letter-spacing: 0.04em; color: var(--text-muted);
+  }
+  .build .op {
+    font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700;
+    font-size: 30px; color: var(--border-strong); line-height: 1;
+  }
+  .build svg { display: block; overflow: visible; }
+
+  /* ---- size grid ---- */
+  .sizes { display: flex; align-items: flex-end; gap: 40px; flex-wrap: wrap;
+    background: var(--surface-card); border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-2xl); padding: 48px; }
+  .size-item { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .size-item .lab { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text-subtle); }
+
+  /* ---- home screen ---- */
+  .home {
+    width: 340px; border-radius: 44px; padding: 26px 22px 30px;
+    background:
+      radial-gradient(120% 80% at 30% 0%, #f3ece2 0, transparent 60%),
+      linear-gradient(160deg, #efe9e1 0%, #e6ddd2 60%, #ddd2c4 100%);
+    border: 1px solid var(--border-default);
+    box-shadow: var(--shadow-lg);
+  }
+  .home .stat { display:flex; justify-content: space-between; align-items:center; font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--neutral-700); padding: 4px 10px 18px; }
+  .grid-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 18px; }
+  .app { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+  .app .nm { font-size: 10.5px; color: var(--neutral-700); }
+  .ph { width: 56px; height: 56px; border-radius: 14px; background: var(--neutral-200);
+    border: 1px solid var(--border-subtle); }
+  .ph.a { background: linear-gradient(160deg,#cdd6d8,#b6c2c5); }
+  .ph.b { background: linear-gradient(160deg,#e6cfb6,#d8b98f); }
+  .ph.c { background: linear-gradient(160deg,#d8c0bb,#c39a92); }
+  .ph.d { background: linear-gradient(160deg,#c9d2c6,#aab9a4); }
+  .home-ctx { display: flex; gap: 56px; align-items: center; flex-wrap: wrap; }
+  .home-ctx .note { flex: 1; min-width: 240px; }
+
+  .foot { margin-top: 96px; padding-top: 28px; border-top: 1px solid var(--border-subtle);
+    color: var(--text-subtle); font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 0.04em; }
+
+  /* ============ PRINT ============ */
+  @media print {
+    @page { size: A4 portrait; margin: 14mm; }
+    html, body {
+      background: #FAF8F5 !important;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+    *, *::before, *::after {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+      animation-delay: -99s !important; animation-duration: .001s !important;
+      animation-iteration-count: 1 !important; animation-fill-mode: both !important;
+      animation-play-state: running !important; transition-duration: 0s !important;
+    }
+    .wrap { max-width: none; padding: 0; }
+
+    /* Header + hero share the first page */
+    header { padding-top: 4mm; }
+    h1 { font-size: 46px; }
+    .hero { gap: 40px; padding: 40px; margin-top: 40px; }
+
+    /* Each numbered section starts a fresh page */
+    section { margin-top: 0; padding-top: 6mm; break-before: page; }
+
+    /* Keep visual groups whole */
+    .hero, .tile, .mark-cell, .build, .sizes, .home, .size-item,
+    .sec-head, .icon-row, .mark-row, .home-ctx { break-inside: avoid; }
+
+    .foot { break-before: avoid; margin-top: 40px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ master defs: gradients + the mark ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- mark gradient on light: brand red -> slate -->
+    <linearGradient id="grad-mark" x1="0" y1="0.1" x2="1" y2="0.85">
+      <stop offset="0" stop-color="#A53A32"/>
+      <stop offset="0.5" stop-color="#8A5759"/>
+      <stop offset="1" stop-color="#6D8792"/>
+    </linearGradient>
+    <!-- icon background gradient -->
+    <linearGradient id="grad-icon" x1="0.05" y1="0" x2="0.92" y2="1">
+      <stop offset="0" stop-color="#B04136"/>
+      <stop offset="0.48" stop-color="#8A5658"/>
+      <stop offset="1" stop-color="#5E7A84"/>
+    </linearGradient>
+    <!-- subtle top gloss for app icons -->
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow">Brand mark</div>
+    <h1>The Civvy symbol.</h1>
+    <p class="lede">One continuous loop, drawn from a <strong>C</strong> and a <strong>V</strong> — the round side is the citizen, the pointed side the system. They meet in the middle and never stop. An infinity for civic energy that doesn't run out.</p>
+  </header>
+
+  <!-- ============ HERO ============ -->
+  <div class="hero">
+    <div class="copy">
+      <h2>Scroll with purpose.</h2>
+      <p>The primary app icon: the white mark on the signature red→slate gradient, set in a continuous-corner squircle.</p>
+      <ul class="spec-list">
+        <li><span class="k">Shape</span><span>iOS superellipse, full-bleed gradient</span></li>
+        <li><span class="k">Mark</span><span>White, 68% optical width, centered</span></li>
+        <li><span class="k">Gradient</span><span>#A53A32 → #6D8792, top-left to bottom-right</span></li>
+        <li><span class="k">Corner</span><span>22.4% continuous radius</span></li>
+      </ul>
+    </div>
+    <div class="icon" data-icon="primary" data-size="232"></div>
+  </div>
+
+  <!-- ============ TREATMENTS ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">01</span><h2 class="sec-title">App icon treatments</h2></div>
+    <p class="sec-desc">Three sanctioned fills. The gradient tile is the default home-screen icon; the paper and ink tiles are for light and dark contexts where a flat field reads cleaner.</p>
+    <div class="icon-row" style="margin-top:36px">
+      <div class="tile">
+        <div class="icon" data-icon="primary" data-size="148"></div>
+        <div class="cap"><div class="t">Gradient</div><div class="s">primary · home screen</div></div>
+      </div>
+      <div class="tile">
+        <div class="icon" data-icon="paper" data-size="148"></div>
+        <div class="cap"><div class="t">Paper</div><div class="s">light surfaces</div></div>
+      </div>
+      <div class="tile dark">
+        <div class="icon" data-icon="ink" data-size="148"></div>
+        <div class="cap"><div class="t">Ink</div><div class="s">dark surfaces</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BARE MARK ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">02</span><h2 class="sec-title">The bare mark</h2></div>
+    <p class="sec-desc">Outside the tile the mark stands alone — for favicons, in-product chrome, watermarks, and the wordmark lockup. Keep clear space of one lobe-height on every side.</p>
+    <div class="mark-row" style="margin-top:36px">
+      <div class="mark-cell paper"><div class="icon" data-icon="bare-grad" data-w="168"></div></div>
+      <div class="mark-cell ink"><div class="icon" data-icon="bare-white" data-w="168"></div></div>
+      <div class="mark-cell wash"><div class="icon" data-icon="bare-ink" data-w="168"></div></div>
+    </div>
+  </section>
+
+  <!-- ============ CONSTRUCTION ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">03</span><h2 class="sec-title">How it's built</h2></div>
+    <p class="sec-desc">A round lobe and an angular lobe, sharing a single crossing point. Read left-to-right it spells the brand: <strong>C</strong>, then <strong>V</strong>.</p>
+    <div class="build" style="margin-top:36px">
+      <div class="stage">
+        <svg width="150" height="120" viewBox="32 14 213 121">
+          <path d="M128,75 C 118,28 46,30 46,75 C 46,120 118,122 128,75"
+                fill="none" stroke="#A53A32" stroke-width="19" stroke-linecap="round"/>
+        </svg>
+        <div class="glyph-label">The C — citizen</div>
+      </div>
+      <div class="op">+</div>
+      <div class="stage">
+        <svg width="150" height="120" viewBox="32 14 213 121">
+          <path d="M128,75 L 196,46 L 232,75 L 196,104 Z"
+                fill="none" stroke="#6D8792" stroke-width="19" stroke-linejoin="miter" stroke-linecap="round"/>
+        </svg>
+        <div class="glyph-label">The V — system</div>
+      </div>
+      <div class="op">=</div>
+      <div class="stage">
+        <div class="icon" data-icon="bare-grad" data-w="150"></div>
+        <div class="glyph-label">∞ — Civvy</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIZES ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">04</span><h2 class="sec-title">Holds at every size</h2></div>
+    <p class="sec-desc">The mark is built on thick, even strokes so it survives all the way down to a 40px notification badge without the loops closing up.</p>
+    <div class="sizes" style="margin-top:36px">
+      <div class="size-item"><div class="icon" data-icon="primary" data-size="120"></div><span class="lab">120 · iPad</span></div>
+      <div class="size-item"><div class="icon" data-icon="primary" data-size="87"></div><span class="lab">87 · iPhone</span></div>
+      <div class="size-item"><div class="icon" data-icon="primary" data-size="60"></div><span class="lab">60 · spotlight</span></div>
+      <div class="size-item"><div class="icon" data-icon="primary" data-size="40"></div><span class="lab">40 · badge</span></div>
+    </div>
+  </section>
+
+  <!-- ============ HOME SCREEN CONTEXT ============ -->
+  <section>
+    <div class="sec-head"><span class="sec-num">05</span><h2 class="sec-title">On the home screen</h2></div>
+    <div class="home-ctx" style="margin-top:36px">
+      <div class="home">
+        <div class="stat"><span>9:41</span><span>civic</span></div>
+        <div class="grid-apps">
+          <div class="app"><div class="ph a"></div><span class="nm">Notes</span></div>
+          <div class="app"><div class="ph b"></div><span class="nm">Wallet</span></div>
+          <div class="app"><div class="ph c"></div><span class="nm">Photos</span></div>
+          <div class="app"><div class="ph d"></div><span class="nm">Health</span></div>
+          <div class="app"><div class="icon" data-icon="primary" data-size="56"></div><span class="nm" style="color:var(--neutral-900);font-weight:600">Civvy</span></div>
+          <div class="app"><div class="ph d"></div><span class="nm">Maps</span></div>
+          <div class="app"><div class="ph a"></div><span class="nm">Files</span></div>
+          <div class="app"><div class="ph c"></div><span class="nm">Clock</span></div>
+        </div>
+      </div>
+      <div class="note">
+        <p class="sec-desc" style="max-width:34ch">Among the system icons, Civvy is the only warm field on the screen — the terracotta-to-slate gradient pulls the eye without shouting. The white loop stays legible at the real <strong>60px</strong> home-screen size.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="foot">Civvy Design System — brand mark · ∞ = C + V</div>
+
+</div>
+
+<script>
+(function () {
+  // iOS-style squircle (superellipse) path generator, full-bleed in an SxS box.
+  function squircle(size, n) {
+    n = n || 5;
+    const r = size / 2, steps = 96;
+    let d = '';
+    for (let i = 0; i <= steps; i++) {
+      const t = (i / steps) * 2 * Math.PI;
+      const ct = Math.cos(t), st = Math.sin(t);
+      const x = r + r * Math.sign(ct) * Math.pow(Math.abs(ct), 2 / n);
+      const y = r + r * Math.sign(st) * Math.pow(Math.abs(st), 2 / n);
+      d += (i === 0 ? 'M' : 'L') + x.toFixed(2) + ',' + y.toFixed(2) + ' ';
+    }
+    return d + 'Z';
+  }
+
+  // The mark path — infinity from a round C-lobe (left) and angular V-lobe (right).
+  var MARK = 'M128,75 C 118,28 46,30 46,75 C 46,120 118,122 128,75 L 196,46 L 232,75 L 196,104 Z';
+  function markPath(stroke) {
+    return '<path d="' + MARK + '" fill="none" stroke="' + stroke +
+      '" stroke-width="19" stroke-linejoin="miter" stroke-linecap="round"/>';
+  }
+
+  // Place the mark centered in an SxS icon, occupying `frac` of the width.
+  function markUse(size, frac, stroke) {
+    const aspect = 213 / 121;            // mark viewBox aspect
+    const w = size * frac;
+    const h = w / aspect;
+    const x = (size - w) / 2;
+    const y = (size - h) / 2;
+    return '<svg x="' + x.toFixed(2) + '" y="' + y.toFixed(2) +
+      '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) +
+      '" viewBox="32 14 213 121" overflow="visible">' + markPath(stroke) + '</svg>';
+  }
+
+  // strokeWidth in viewBox units is fixed (19) and scaled with the use; choose mark width per size.
+  function appIcon(size, kind) {
+    const sq = squircle(size);
+    let bg, stroke, gloss = '', innerStroke = '';
+    if (kind === 'paper') {
+      bg = '<path d="' + sq + '" fill="#FFFFFF"/>';
+      stroke = 'url(#grad-mark)';
+      innerStroke = '<path d="' + sq + '" fill="none" stroke="rgba(28,26,24,0.07)" stroke-width="1"/>';
+    } else if (kind === 'ink') {
+      bg = '<path d="' + sq + '" fill="#1C1A18"/>';
+      stroke = 'url(#grad-mark)';
+      innerStroke = '<path d="' + sq + '" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>';
+    } else { // primary gradient
+      bg = '<path d="' + sq + '" fill="url(#grad-icon)"/>';
+      stroke = '#FFFFFF';
+      gloss = '<path d="' + sq + '" fill="url(#gloss)"/>';
+      innerStroke = '<path d="' + sq + '" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>';
+    }
+    const frac = size <= 44 ? 0.74 : size <= 64 ? 0.72 : 0.68;
+    const shadow = kind === 'ink'
+      ? 'drop-shadow(0 18px 40px rgba(28,26,24,0.34)) drop-shadow(0 4px 10px rgba(28,26,24,0.22))'
+      : 'drop-shadow(0 18px 38px rgba(28,26,24,0.16)) drop-shadow(0 4px 9px rgba(28,26,24,0.10))';
+    return '<svg width="' + size + '" height="' + size + '" viewBox="0 0 ' + size + ' ' + size +
+      '" style="filter:' + shadow + '">' +
+      bg + gloss + markUse(size, frac, stroke) + innerStroke + '</svg>';
+  }
+
+  // bare mark (no tile)
+  function bareMark(w, stroke) {
+    const aspect = 213 / 121;
+    const h = w / aspect;
+    return '<svg width="' + w + '" height="' + h.toFixed(1) + '" viewBox="32 14 213 121">' +
+      markPath(stroke) + '</svg>';
+  }
+
+  document.querySelectorAll('.icon[data-icon]').forEach(function (el) {
+    const kind = el.getAttribute('data-icon');
+    if (kind === 'primary' || kind === 'paper' || kind === 'ink') {
+      el.innerHTML = appIcon(+el.getAttribute('data-size'), kind);
+    } else if (kind === 'bare-grad') {
+      el.innerHTML = bareMark(+el.getAttribute('data-w'), 'url(#grad-mark)');
+    } else if (kind === 'bare-white') {
+      el.innerHTML = bareMark(+el.getAttribute('data-w'), '#FAF8F5');
+    } else if (kind === 'bare-ink') {
+      el.innerHTML = bareMark(+el.getAttribute('data-w'), '#1C1A18');
+    }
+  });
+})();
+</script>
+<script>
+  (function () {
+    function ready() {
+      var fonts = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      fonts.then(function () { setTimeout(function () { window.print(); }, 500); });
+    }
+    if (document.readyState === 'complete') ready();
+    else window.addEventListener('load', ready);
+  })();
+</script>
+</body>
+</html>

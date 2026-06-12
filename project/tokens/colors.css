@@ -1,0 +1,102 @@
+/* ============================================================
+   Civvy — Color tokens
+   The brand is built on one move: a warm terracotta red flowing
+   into a cool slate blue. Red = people, passion, action.
+   Slate = trust, institution, reason. Everything lives between.
+   ============================================================ */
+
+:root {
+  /* --- Civic Red (primary / warm) — sampled from the wordmark --- */
+  --red-50:  #FBF0EE;
+  --red-100: #F6DCD7;
+  --red-200: #EBB6AC;
+  --red-300: #DC8C7F;
+  --red-400: #C75E4E;
+  --red-500: #A53A32; /* brand red */
+  --red-600: #8C2F28;
+  --red-700: #70261F;
+  --red-800: #541C17;
+  --red-900: #38130F;
+
+  /* --- Slate (secondary / cool) — sampled from the wordmark --- */
+  --slate-50:  #F1F4F5;
+  --slate-100: #E1E7E9;
+  --slate-200: #C4D0D4;
+  --slate-300: #9FB1B7;
+  --slate-400: #7E949C;
+  --slate-500: #6D8792; /* brand slate */
+  --slate-600: #56717C;
+  --slate-700: #435A64;
+  --slate-800: #32444C;
+  --slate-900: #213038;
+
+  /* --- Warm neutrals (paper + ink) --- */
+  --neutral-0:   #FFFFFF;
+  --neutral-50:  #FAF8F5;
+  --neutral-100: #F3F0EB;
+  --neutral-200: #E7E2DA;
+  --neutral-300: #D4CDC2;
+  --neutral-400: #ABA398;
+  --neutral-500: #877F74;
+  --neutral-600: #635C53;
+  --neutral-700: #45403A;
+  --neutral-800: #2A2723;
+  --neutral-900: #1C1A18;
+
+  /* --- Semantic accents --- */
+  --green-100: #DCEEE0;
+  --green-500: #3E8E5A; /* civic green — environment / positive impact */
+  --green-700: #2A6440;
+  --amber-100: #F8EAD0;
+  --amber-500: #C0871B; /* economy / gold */
+  --amber-700: #8A5F12;
+  --danger-100: #F8DCD8;
+  --danger-500: #C5402F;
+  --danger-700: #8E2A1E;
+
+  /* --- Impact category hues (content tagging) --- */
+  --cat-environment: #3E8E5A;
+  --cat-economy:     #C0871B;
+  --cat-justice:     #6D8792;
+  --cat-community:   #A53A32;
+  --cat-democracy:   #435A64;
+
+  /* ===================== Semantic aliases ===================== */
+
+  /* Brand */
+  --brand:            var(--red-500);
+  --brand-strong:     var(--red-600);
+  --brand-soft:       var(--red-50);
+  --brand-cool:       var(--slate-500);
+  --brand-cool-strong:var(--slate-700);
+
+  /* Signature gradient — the core brand asset */
+  --grad-civic: linear-gradient(100deg, var(--red-500) 0%, #8A5759 46%, var(--slate-500) 100%);
+  --grad-civic-soft: linear-gradient(100deg, var(--red-50) 0%, var(--slate-50) 100%);
+  --grad-warm: linear-gradient(135deg, var(--red-400) 0%, var(--red-600) 100%);
+  --grad-cool: linear-gradient(135deg, var(--slate-400) 0%, var(--slate-700) 100%);
+
+  /* Surfaces */
+  --surface-page:    var(--neutral-50);
+  --surface-card:    var(--neutral-0);
+  --surface-sunken:  var(--neutral-100);
+  --surface-raised:  var(--neutral-0);
+  --surface-inverse: var(--neutral-900);
+  --surface-overlay: rgba(28, 26, 24, 0.48);
+
+  /* Text */
+  --text-strong:    var(--neutral-900);
+  --text-body:      var(--neutral-800);
+  --text-muted:     var(--neutral-600);
+  --text-subtle:    var(--neutral-500);
+  --text-on-brand:  var(--neutral-0);
+  --text-on-dark:   var(--neutral-50);
+  --text-link:      var(--red-600);
+
+  /* Borders */
+  --border-subtle:  var(--neutral-200);
+  --border-default: var(--neutral-300);
+  --border-strong:  var(--neutral-400);
+  --border-brand:   var(--red-300);
+  --focus-ring:     var(--slate-500);
+}

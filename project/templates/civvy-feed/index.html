@@ -1,0 +1,92 @@
+<!-- @template name="Civvy Feed" description="A civic feed screen scaffold — header, story rail, and an actionable post card" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Civvy Feed — template</title>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="./ds-base.js"></script>
+<style>
+  html, body { margin: 0; }
+  body { background: var(--surface-page, #FAF8F5); min-height: 100vh; font-family: var(--font-sans, system-ui); }
+  .col { max-width: 470px; margin: 0 auto; background: var(--surface-card); min-height: 100vh; border-inline: 1px solid var(--border-subtle); }
+  .hd { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; background: var(--glass-bg); backdrop-filter: var(--blur-md); border-bottom: 1px solid var(--glass-border); }
+  .wm { font: var(--weight-extra) 26px/1 var(--font-display); letter-spacing: -0.02em; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel" data-presets="env,react">
+  function mount() {
+    const ns = window.CivvyDesignSystem_c7a08a;
+    if (!ns) { setTimeout(mount, 60); return; }
+    const { Avatar, Badge, Button, Tabs } = ns;
+    const Icon = ({ d, fill }) => (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill={fill||"none"} stroke="currentColor"
+           strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"><path d={d}/></svg>
+    );
+    const heart = "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z";
+    const target = "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z";
+
+    function Post() {
+      const [liked, setLiked] = React.useState(false);
+      const [acted, setActed] = React.useState(false);
+      return (
+        <article style={{ borderBottom: "1px solid var(--border-subtle)", paddingBottom: 14 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "11px 14px" }}>
+            <Avatar name="Oakland Food Bank" size="sm" ring="brand" verified="org" />
+            <div style={{ flex: 1 }}>
+              <div style={{ font: "var(--type-label)", color: "var(--text-strong)" }}>oaklandfb</div>
+              <div style={{ font: "var(--type-body-sm)", fontSize: 12, color: "var(--text-subtle)" }}>Oakland, CA</div>
+            </div>
+            <Badge category="economy">Economy</Badge>
+          </div>
+          <div style={{ aspectRatio: "1/1", background: "var(--slate-100)" }}>
+            <img src="https://picsum.photos/seed/civvy-tmpl/800/800" alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+          </div>
+          <div style={{ display: "flex", gap: 6, padding: "10px 12px 0" }}>
+            <button onClick={() => setLiked(v=>!v)} aria-label="Like" style={{ border:"none", background:"none", cursor:"pointer", padding:6 }}>
+              <Icon d={heart} fill={liked ? "var(--brand)" : "none"} />
+            </button>
+          </div>
+          <div style={{ margin: "12px 14px 0", padding: 14, borderRadius: "var(--radius-md)", background: "var(--surface-sunken)", border: "1px solid var(--border-subtle)" }}>
+            <div style={{ font: "var(--type-mono)", fontSize: 12, color: "var(--text-muted)" }}>$48,210 of $75,000 pledged</div>
+            <div style={{ height: 7, borderRadius: 99, background: "var(--neutral-200)", marginTop: 10, overflow: "hidden" }}>
+              <div style={{ width: "64%", height: "100%", background: "var(--grad-civic)", borderRadius: 99 }} />
+            </div>
+            <div style={{ marginTop: 12 }}>
+              <Button variant={acted ? "secondary" : "gradient"} pill fullWidth onClick={() => setActed(true)}
+                      iconLeft={<Icon d={target} />}>{acted ? "Counted — thank you" : "Pledge a meal"}</Button>
+            </div>
+          </div>
+          <p style={{ font: "var(--type-body)", fontSize: 14, color: "var(--text-body)", padding: "10px 14px 0", textWrap: "pretty" }}>
+            <b>oaklandfb</b> School's out, but hunger isn't. Help us close the summer meal gap for 4,000 kids.
+          </p>
+        </article>
+      );
+    }
+
+    function App() {
+      return (
+        <div className="col">
+          <div className="hd">
+            <span className="wm civvy-gradient-text">Civvy</span>
+          </div>
+          <div style={{ padding: "8px 14px 0" }}>
+            <Tabs variant="underline" defaultValue="foryou" items={[
+              { id: "foryou", label: "For You" }, { id: "following", label: "Following" }, { id: "local", label: "Local" },
+            ]} />
+          </div>
+          <Post />
+        </div>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  }
+  window.addEventListener('DOMContentLoaded', mount);
+</script>
+</body>
+</html>

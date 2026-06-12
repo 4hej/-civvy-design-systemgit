@@ -1,0 +1,55 @@
+<!-- @dsCard group="Components" viewport="700x320" name="Display — Avatar, Badge, Card" subtitle="Identity, tags, surfaces" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="../../_ds_bundle.js"></script>
+<style>
+  body { margin: 0; padding: 24px 26px; background: var(--surface-page); }
+  .row { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; flex-wrap: wrap; }
+  .cap { font: var(--type-eyebrow); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-subtle); width: 84px; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script type="text/babel">
+  const { Avatar, Badge, Card } = window.CivvyDesignSystem_c7a08a;
+  function Demo(){
+    return (
+      <div>
+        <div className="row"><span className="cap">Avatars</span>
+          <Avatar name="River Solis" size="sm" />
+          <Avatar name="River Solis" size="md" ring="brand" />
+          <Avatar name="River Solis" size="lg" ring="brand" verified />
+          <Avatar name="Oakland Food Bank" size="lg" verified="org" />
+          <Avatar name="MK" size="md" ring="quiet" />
+        </div>
+        <div className="row"><span className="cap">Badges</span>
+          <Badge category="environment">Environment</Badge>
+          <Badge category="economy">Economy</Badge>
+          <Badge category="justice">Justice</Badge>
+          <Badge variant="solid" category="community">Community</Badge>
+          <Badge variant="outline">Local</Badge>
+          <Badge variant="neutral" dot>Live vote</Badge>
+        </div>
+        <div className="row" style={{alignItems:'stretch'}}><span className="cap" style={{alignSelf:'center'}}>Cards</span>
+          <Card elevation="outline" padding="md" style={{width:180}}>
+            <div style={{font:'var(--type-label)', color:'var(--text-strong)'}}>Outline</div>
+            <div style={{font:'var(--type-body-sm)', color:'var(--text-muted)', marginTop:4}}>1px border, no shadow.</div>
+          </Card>
+          <Card elevation="raised" padding="md" interactive style={{width:180}}>
+            <div style={{font:'var(--type-label)', color:'var(--text-strong)'}}>Raised · interactive</div>
+            <div style={{font:'var(--type-body-sm)', color:'var(--text-muted)', marginTop:4}}>Hover to lift.</div>
+          </Card>
+        </div>
+      </div>
+    );
+  }
+  ReactDOM.createRoot(document.getElementById('root')).render(<Demo/>);
+</script>
+</body>
+</html>

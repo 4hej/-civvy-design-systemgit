@@ -1,0 +1,24 @@
+<!-- @dsCard group="Colors" viewport="700x150" name="Semantic accents" subtitle="Success, economy, alert — used sparingly" -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { margin: 0; padding: 24px; background: var(--surface-card); }
+  .row { display: flex; gap: 16px; }
+  .item { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .sw { height: 72px; border-radius: 10px; border: 1px solid rgba(28,26,24,.06); display: flex; align-items: flex-end; padding: 8px 10px; }
+  .lab { color: #fff; font: var(--type-label); text-shadow: 0 1px 3px rgba(0,0,0,.25); }
+  .meta { font: var(--type-mono); font-size: 11px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="item"><div class="sw" style="background:var(--green-500)"><span class="lab">Success</span></div><span class="meta">--green-500 · #3E8E5A</span></div>
+    <div class="item"><div class="sw" style="background:var(--amber-500)"><span class="lab">Economy</span></div><span class="meta">--amber-500 · #C0871B</span></div>
+    <div class="item"><div class="sw" style="background:var(--danger-500)"><span class="lab">Alert</span></div><span class="meta">--danger-500 · #C5402F</span></div>
+    <div class="item"><div class="sw" style="background:var(--slate-500)"><span class="lab">Info</span></div><span class="meta">--slate-500 · #6D8792</span></div>
+  </div>
+</body>
+</html>
